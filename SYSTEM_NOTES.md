@@ -118,6 +118,28 @@ System state after change:
 # 2. System Modifications Log & Incident Timeline
 
 
+## 2026-12-19 — iMessage / FaceTime Sign-In Failure (Open)
+
+**Symptom**
+- Messages opens briefly after sign-in, then returns to the login screen
+- FaceTime appears signed in (addresses not greyed out) but calls fail
+- Same Apple Account as the macOS user (Slavica)
+
+**Findings (`log show`, identityservicesd / akd)**
+- Apple Account auth succeeds: HTTP 200, registration `Result status code: 0`, no server error detail
+- Device validation (Absinthe/NAC) fails: `Processing validation response {servKey: NO, response: NO, session: NO}`
+- identityservicesd then discards state: "We have no current authentications or registrations -- enqueueing Absinthe cleanup operation"
+- TLS to Apple fine (`Server trust validation succeeded`), so clock drift is not the cause
+
+**Actions taken**
+- Serial number verified correct
+- NVRAM reset
+- macOS Sequoia up to date (only Safari update pending)
+- Apple Support contacted: asked to check for a device-level iMessage activation block
+
+**Status**
+- Open, awaiting Apple. If Apple finds no block, consider logic-board fault (history: Fusion Drive failure, RTC drift, GPU timeouts).
+
 ## 2026-01-07 — Airtable Gaps Due to Empty Date Field (Resolved)
 
 **Symptom**
@@ -551,10 +573,10 @@ log show --predicate 'process == "timed"' --last 7d | grep "rateSf clamped"
 # 6. System Context & Hardware Notes
 
 ### Hardware Configuration
-- 2019 iMac 27" (Intel i5, 72GB RAM, Radeon Pro 570X)  
+- 2019 iMac 27" (Intel i5, 64GB RAM, Radeon Pro 570X) — full specs in MACHINE.md  
 - External Thunderbolt 3 SSD boot (SanDisk PRO-G40) - **required due to internal drive issues**
 - Internal drive not bootable
-- macOS Sonoma 15.7.2  
+- macOS Sequoia 15.7.2  
 
 ### Monitoring Challenges Solved
 - External SSD quirks  
