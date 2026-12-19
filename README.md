@@ -14,7 +14,7 @@ This README covers what the system is, how to install it, how to configure it, a
 ## Installation
 
 ### Prerequisites
-- macOS Sonoma 15.7.2+
+- macOS Sequoia 15.7.2+
 - Airtable account with API access
 - Homebrew (optional for CPU temperature)
 - Full Disk Access (optional for Time Machine)
