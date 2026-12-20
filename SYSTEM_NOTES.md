@@ -118,7 +118,22 @@ System state after change:
 # 2. System Modifications Log & Incident Timeline
 
 
-## 2026-12-19 — iMessage / FaceTime Sign-In Failure (Open)
+## 2026-12-20 — pCloud Drive Helper Prompt at Every Login (Resolved)
+
+**Symptom**
+- At each login, pCloud Drive asked for the Mac password to install its helper tool; the prompt went away, then returned next login
+
+**Cause**
+- pCloud's entry under System Settings → General → Login Items & Extensions → Allow in the Background was switched off, so macOS would not let the helper start and pCloud reinstalled it each login
+
+**Fix**
+- Turned the background item on
+- Verified: `com.pcloud.pcloudfs.Mounter.Helper` registered in `sudo launchctl list` (exit 0); pCloud 4.0.6, `pcloudfs` extension 5.1.1 loaded
+
+**Note**
+- `/Library/Filesystems/osxfuse.fs` appears to be left over from an older macFUSE-based pCloud; harmless, left in place
+
+## 2026-12-19 — iMessage / FaceTime Sign-In Failure (Resolved 2026-12-20)
 
 **Symptom**
 - Messages opens briefly after sign-in, then returns to the login screen
@@ -135,10 +150,13 @@ System state after change:
 - Serial number verified correct
 - NVRAM reset
 - macOS Sequoia up to date (only Safari update pending)
-- Apple Support contacted: asked to check for a device-level iMessage activation block
+- Apple Support contacted (case 103048503137); advised reinstalling macOS
+- 2026-12-20: reinstalled macOS Sequoia 15.8.4 (build 24H326) in place on the external SSD via `softwareupdate --fetch-full-installer`; user data kept
 
-**Status**
-- Open, awaiting Apple. If Apple finds no block, consider logic-board fault (history: Fusion Drive failure, RTC drift, GPU timeouts).
+**Resolution**
+- After the reinstall, iMessage activated and works; FaceTime required a fresh sign-in, then worked
+- Likely cause: damaged system components (possibly from the 2025-11 Time Machine restore) breaking device validation, not an Apple-side block
+- Lesson: an in-place macOS reinstall is a low-risk fix worth trying early for activation/validation failures
 
 ## 2026-01-07 — Airtable Gaps Due to Empty Date Field (Resolved)
 
